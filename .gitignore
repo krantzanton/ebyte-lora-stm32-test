@@ -1,0 +1,30 @@
+# Build outputs
+build/
+cmake-build-*/
+Debug/
+Release/
+
+# CubeIDE / Eclipse
+.metadata/
+.settings/
+.project
+.cproject
+
+# CMake
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+compile_commands.json
+
+# Binaries
+*.elf
+*.bin
+*.hex
+*.map
+*.o
+*.a
+
+# Logs/temp
+*.log
+*.tmp
+.DS_Store

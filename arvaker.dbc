@@ -1,0 +1,601 @@
+VERSION ""
+NS_ :
+	NS_DESC_
+	CM_
+	BA_DEF_
+	BA_
+	VAL_
+	CAT_DEF_
+	CAT_
+	FILTER
+	BA_DEF_DEF_
+	EV_DATA_
+	ENVVAR_DATA_
+	SGTYPE_
+	SGTYPE_VAL_
+	BA_DEF_SGTYPE_
+	BA_SGTYPE_
+	SIG_TYPE_REF_
+	VAL_TABLE_
+	SIG_GROUP_
+	SIG_VALTYPE_
+	SIGTYPE_VALTYPE_
+	BO_TX_BU_
+	BA_DEF_REL_
+	BA_REL_
+	BA_DEF_DEF_REL_
+	BU_SG_REL_
+	BU_EV_REL_
+	BU_BO_REL_
+	SG_MUL_VAL_
+
+
+BS_ :
+
+BU_: STEERINGWHEEL CENTER WaveSculptor22 ProhelionBMU TPEEMppt CanMod FOLLOW 
+
+
+BO_ 1600 SteeringWheelStatus: 8 STEERINGWHEEL
+ SG_ DriveState : 0|3@1+ (1,0) [0|7] "enum" CENTER
+ SG_ Throttle : 3|8@1+ (0.4,0) [0|100] "%" CENTER
+ SG_ Regen : 11|8@1+ (0.4,0) [0|100] "%" CENTER
+ SG_ Speed : 19|8@1+ (1,0) [0|255] "km/h" CENTER
+ SG_ MotorRPM : 27|16@1+ (1,0) [0|65535] "rpm" CENTER
+ SG_ MechanicalBrakeEngaged : 43|1@1+ (1,0) [0|1] "bool" CENTER
+ SG_ RegenBrakeEngaged : 44|1@1+ (1,0) [0|1] "bool" CENTER
+ SG_ CCSpeed : 45|8@1+ (1,0) [0|255] "km/h" CENTER
+ SG_ IndicatorLeft : 53|1@1+ (1,0) [0|1] "bool" CENTER
+ SG_ IndicatorRight : 54|1@1+ (1,0) [0|1] "bool" CENTER
+ SG_ DaytimeRunningLights : 55|1@1+ (1,0) [0|1] "bool" CENTER
+ SG_ BrakeLights : 56|1@1+ (1,0) [0|1] "bool" CENTER
+ 
+BO_ 1601 SteeringWheelDiagnostics: 1 STEERINGWHEEL
+ SG_ lost_comm_motor_ctrl : 0|1@1+ (1,0) [0|0] ""  CENTER
+ SG_ lost_comm_mppt1 : 1|1@1+ (1,0) [0|0] ""  CENTER
+ SG_ lost_comm_mppt2 : 2|1@1+ (1,0) [0|0] ""  CENTER
+ SG_ lost_comm_mppt3 : 3|1@1+ (1,0) [0|0] ""  CENTER
+ SG_ lost_comm_bms : 4|1@1+ (1,0) [0|0] ""  CENTER
+
+
+
+BO_ 1604 VehicleStatus: 2 STEERINGWHEEL
+ SG_ vehicle_speed : 0|12@1+ (0.0390625,-10) [0|150] "km/h"  CENTER
+
+BO_ 1400 CenterNodeStatus: 8 CENTER 
+ SG_ MechanicalBrakeSensor : 0|1@1+ (1,0) [0|1] "bool" STEERINGWHEEL
+ SG_ SafeStateSignal : 1|1@1+ (1,0) [0|1] "bool" STEERINGWHEEL
+ SG_ SolarArrayTemperature1 : 2|11@1- (0.1,0) [-20|130] "°C" STEERINGWHEEL
+ SG_ SolarArrayTemperature2 : 13|11@1- (0.1,0) [-20|130] "°C" STEERINGWHEEL
+ SG_ SolarArrayTemperature3 : 24|11@1- (0.1,0) [-20|130] "°C" STEERINGWHEEL
+ SG_ Bmp390Temperature: 35|11@1- (0.1,0) [-20|130] "" STEERINGWHEEL
+ SG_ Bmp390Pressure : 46|14@1+ (0.1,300.0) [300.0|1250.0] "hPa" STEERINGWHEEL 
+
+
+
+BO_ 200 TelemetryFast: 8 Telemetry 
+ SG_ Speed : 0|11@1+ (0.1,0) [0|130] "km/h" FOLLOW
+ SG_ PowerIn   : 11|11@1+ (1,0) [0|2000] "W" FOLLOW
+ SG_ PowerOut  : 22|12@1+ (1,0) [0|4000] "W" FOLLOW
+ SG_ NetPower  : 34|13@1- (1,0) [-2000|4000] "W" FOLLOW
+ SG_ BatteryVoltage : 47|10@1+ (0.1,80) [80|140] "V" FOLLOW
+ SG_ BmsStatusCellOverTemp : 57|1@1+ (1,0) [0|1] "On / Off" FOLLOW
+ SG_ BmsStatusCellUnderVolt : 58|1@1+ (1,0) [0|1] "On / Off" FOLLOW
+ SG_ BmsStatusCellOverVolt : 59|1@1+ (1,0) [0|1] "On / Off" FOLLOW
+
+
+
+BO_ 201 TelemetryBatMinMax: 8 Telemetry
+ SG_ MinimumCellVoltage : 0|16@1+ (1,0) [0|0] "mV" FOLLOW
+ SG_ MaximumCellVoltage : 16|16@1+ (1,0) [0|0] "mV" FOLLOW 
+ SG_ MaxCellTemp : 32|16@1+ (0.1,0) [0|0] "C" FOLLOW
+ SG_ MinCellTemp :48|16@1+ (0.1,0) [0|0] "C" FOLLOW
+
+
+BO_ 1402 NTC_Temperatures: 8 CENTER
+ SG_ NTC1 : 0|16@1- (0.01,0) [-20|200.0] "°C" STEERINGWHEEL
+ SG_ NTC2 : 16|16@1- (0.01,0) [-20|200.0] "°C" STEERINGWHEEL
+ SG_ NTC3 : 32|16@1- (0.01,0) [-20|200.0] "°C" STEERINGWHEEL
+ SG_ NTC4 : 48|16@1- (0.01,0) [-20|200.0] "°C" STEERINGWHEEL
+
+BO_ 1403 CNHeartBeat: 1 CENTER 
+ SG_ Heartbeat : 0|1@1+ (1,0) [0|1] "bool" STEERINGWHEEL
+
+BO_ 1281 ProhelionCmdDrive: 8 STEERINGWHEEL
+ SG_ ProhelionDriveCurrent : 32|32@1- (1,0) [0|1] "%"  WaveSculptor22
+ SG_ ProhelionDriveRpm : 0|32@1- (1,0) [0|20000] "RPM"  WaveSculptor22
+
+BO_ 1282 ProhelionCmdPower: 8 STEERINGWHEEL
+ SG_ ProhelionPowerCurrent : 32|32@1- (1,0) [0|1] "%"  WaveSculptor22
+
+BO_ 1283 ProhelionCmdReset: 8 STEERINGWHEEL
+ SG_ ProhelionUnused0 : 0|32@1- (1,0) [0|0] ""  WaveSculptor22
+ SG_ ProhelionUnused1 : 32|32@1- (1,0) [0|0] ""  WaveSculptor22
+
+BO_ 1024 ProhelionIdentification: 8 WaveSculptor22
+ SG_ ProhelionSerialNumber : 32|32@1- (1,0) [0|0] ""  STEERINGWHEEL
+ SG_ ProhelionIdentity : 0|32@1- (1,0) [0|0] ""  STEERINGWHEEL
+
+BO_ 1025 ProhelionStatus: 8 WaveSculptor22
+ SG_ ProhelionLimitOutputVoltagePWM : 0|1@1+ (1,0) [0|1] "bool"  STEERINGWHEEL, CENTER
+ SG_ ProhelionLimitMotorCurrent : 1|1@1+ (1,0) [0|1] "bool"  STEERINGWHEEL, CENTER
+ SG_ ProhelionLimitVelocity : 2|1@1+ (1,0) [0|1] "bool"  STEERINGWHEEL, CENTER
+ SG_ ProhelionLimitBusCurrent : 3|1@1+ (1,0) [0|1] "bool"  STEERINGWHEEL, CENTER
+ SG_ ProhelionLimitBusVoltageUpperLimit : 4|1@1+ (1,0) [0|1] "bool"  STEERINGWHEEL, CENTER
+ SG_ ProhelionLimitBusVoltageLowerLimit : 5|1@1+ (1,0) [0|1] "bool"  STEERINGWHEEL, CENTER
+ SG_ ProhelionLimitIpmOrMotorTemperature : 6|1@1+ (1,0) [0|1] "bool"  STEERINGWHEEL, CENTER
+ SG_ ProhelionErrorHardwareOverCurrent : 16|1@1+ (1,0) [0|1] "bool"  STEERINGWHEEL, CENTER
+ SG_ ProhelionErrorSoftwareOverCurrent : 17|1@1+ (1,0) [0|1] "bool"  STEERINGWHEEL, CENTER
+ SG_ ProhelionErrorDcBusOverVoltage : 18|1@1+ (1,0) [0|1] "bool"  STEERINGWHEEL, CENTER
+ SG_ ProhelionErrorBadMotorPositionHallSequence : 19|1@1+ (1,0) [0|1] "bool"  STEERINGWHEEL, CENTER
+ SG_ ProhelionErrorWatchdogCausedLastReset : 20|1@1+ (1,0) [0|1] "bool"  STEERINGWHEEL, CENTER
+ SG_ ProhelionErrorConfigReadError : 21|1@1+ (1,0) [0|1] "bool"  STEERINGWHEEL, CENTER
+ SG_ ProhelionErrorLvUvlo : 22|1@1+ (1,0) [0|1] "bool"  STEERINGWHEEL, CENTER
+ SG_ ProhelionErrorDesaturationFault : 23|1@1+ (1,0) [0|1] "bool"  STEERINGWHEEL, CENTER
+ SG_ ProhelionErrorMotorOverspeed : 24|1@1+ (1,0) [0|1] "bool"  STEERINGWHEEL, CENTER
+ SG_ ProhelionActiveMotorIndex : 32|16@1+ (1,0) [0|65535] ""  STEERINGWHEEL, CENTER
+ SG_ ProhelionTransmittErrorCount : 48|8@1+ (1,0) [0|255] ""  STEERINGWHEEL, CENTER
+ SG_ ProhelionReceiveErroCount : 56|8@1+ (1,0) [0|255] ""  STEERINGWHEEL, CENTER
+
+BO_ 1026 ProhelionBus: 8 WaveSculptor22
+ SG_ ProhelionBusCurrent : 32|32@1- (1,0) [0|250] "A"  STEERINGWHEEL, CENTER
+ SG_ ProhelionBusVoltage : 0|32@1- (1,0) [0|250] "V"  STEERINGWHEEL, CENTER
+
+BO_ 1027 ProhelionVelocity: 8 WaveSculptor22
+ SG_ ProheltionVehicleVelocity : 32|32@1- (1,0) [0|0] "m/s"  STEERINGWHEEL, CENTER
+ SG_ ProhelionMotorRpm : 0|32@1- (1,0) [0|0] "RPM"  STEERINGWHEEL, CENTER
+
+BO_ 1028 ProhelionPhaseCurrent: 8 WaveSculptor22
+ SG_ ProhelionPhaseCCurrent : 32|32@1- (1,0) [0|250] "A" Vector__XXX, CENTER
+ SG_ ProhelionPhaseBCurrent : 0|32@1- (1,0) [0|250] "A" Vector__XXX, CENTER
+
+BO_ 1029 ProhelionMotorVoltage: 8 WaveSculptor22
+ SG_ ProhelionVD : 32|32@1- (1,0) [0|250] "V" Vector__XXX, CENTER
+ SG_ ProhelionVQ : 0|32@1- (1,0) [0|250] "V" Vector__XXX, CENTER
+
+BO_ 1030 ProhelionMotorCurrent: 8 WaveSculptor22
+ SG_ ProhelionID : 32|32@1- (1,0) [0|250] "A" Vector__XXX, CENTER
+ SG_ ProhelionIQ : 0|32@1- (1,0) [0|250] "A" Vector__XXX, CENTER
+
+BO_ 1031 ProhelionBackEmf: 8 WaveSculptor22
+ SG_ ProhelionBEmfD : 32|32@1- (1,0) [0|250] "V" Vector__XXX
+ SG_ ProhelionBEmfQ : 0|32@1- (1,0) [0|250] "V" Vector__XXX
+
+BO_ 1032 ProhelionLvRail: 8 WaveSculptor22
+ SG_ ProhelionLvSupply : 32|32@1- (1,0) [0|250] "V" Vector__XXX
+
+BO_ 1033 ProhelionMcuRail: 8 WaveSculptor22
+ SG_ Prohelion3v3Supply : 32|32@1- (1,0) [0|250] "V" Vector__XXX
+ SG_ Prohelion1v9Supply : 0|32@1- (1,0) [0|250] "V" Vector__XXX
+
+
+BO_ 1035 ProhelionTemperature1: 8 WaveSculptor22
+ SG_ ProhelionHeatsinkTemperature : 32|32@1- (1,0) [0|250] "Celsius"  CENTER, STEERINGWHEEL
+ SG_ ProhelionMotorTemperature : 0|32@1- (1,0) [0|250] "Celsius"  CENTER, STEERINGWHEEL
+
+BO_ 1036 ProhelionTemperature2: 8 WaveSculptor22
+ SG_ ProhelionDspBoardTemperature : 0|32@1- (1,0) [0|250] "Celsius" Vector__XXX
+
+
+BO_ 1038 ProhelionDriveCycleInfo: 8 WaveSculptor22
+ SG_ ProhelionDcBusCharge : 32|32@1- (1,0) [0|250] "Ah"  STEERINGWHEEL, CENTER
+ SG_ ProhelionOdometer : 0|32@1- (1,0) [0|1e+16] "m"  STEERINGWHEEL, CENTER
+
+BO_ 1047 ProhelionSlipSpeedMsg: 8 WaveSculptor22
+ SG_ ProhelionSlipSpeed : 32|32@1- (1,0) [0|250] "Hz" Vector__XXX
+
+BO_ 1285 SwitchBattery: 8 STEERINGWHEEL
+ SG_ IgnitionAccessories : 4|1@1+ (1,0) [0|1] "Accessories flag (0: Off, 1: On)" ProhelionBMU, CENTER
+ SG_ IgnitionRun : 5|1@1+ (1,0) [0|1] "Ignition Run flag (0: Off, 1: On)" ProhelionBMU, CENTER
+ SG_ IgnitionStart : 6|1@1+ (1,0) [0|1] "Ignition Start flag (0: Off, 1: On)" ProhelionBMU, CENTER
+
+
+
+
+BO_ 1789 ExtendedPackStatus: 8 ProhelionBMU
+ SG_ StatusCmuExtraCell : 12|1@1+ (1,0) [0|1] "On / Off" STEERINGWHEEL, CENTER
+ SG_ StatusContactorStuck : 11|1@1+ (1,0) [0|1] "On / Off" STEERINGWHEEL, CENTER
+ SG_ Status12vSupplyLow : 10|1@1+ (1,0) [0|1] "On / Off" STEERINGWHEEL, CENTER
+ SG_ StatusSOCMeasurementInvalid : 9|1@1+ (1,0) [0|1] "On / Off" STEERINGWHEEL, CENTER
+ SG_ StatusPackIsolationTestFail : 8|1@1+ (1,0) [0|1] "On / Off" STEERINGWHEEL, CENTER
+ SG_ StatusCmuCanBusPower : 7|1@1+ (1,0) [0|1] "On / Off" STEERINGWHEEL, CENTER
+ SG_ StatusBMUSetupMode : 6|1@1+ (1,0) [0|1] "On / Off" STEERINGWHEEL, CENTER
+ SG_ StatusVehicleCommsTimeout : 5|1@1+ (1,0) [0|1] "On / Off" STEERINGWHEEL, CENTER
+ SG_ StatusCmuCommsTimeout : 4|1@1+ (1,0) [0|1] "On / Off" STEERINGWHEEL, CENTER
+ SG_ StatusMeasurementUntrusted : 3|1@1+ (1,0) [0|1] "On / Off" STEERINGWHEEL, CENTER
+ SG_ StatusCellOverTemp : 2|1@1+ (1,0) [0|1] "On / Off" STEERINGWHEEL, CENTER
+ SG_ StatusCellUnderVolt : 1|1@1+ (1,0) [0|1] "On / Off" STEERINGWHEEL, CENTER
+ SG_ StatusCellOverVolt : 0|1@1+ (1,0) [0|1] "On / Off" STEERINGWHEEL, CENTER
+ SG_ Unused16 : 48|16@1+ (1,0) [0|0] "" STEERINGWHEEL, CENTER
+ SG_ BmuModelId : 40|8@1+ (1,0) [0|0] "" STEERINGWHEEL, CENTER
+ SG_ BmuHardwareVersion : 32|8@1+ (1,0) [0|0] "" STEERINGWHEEL, CENTER
+
+BO_ 1788 FanStatus: 8 ProhelionBMU
+ SG_ CmuCurrent : 48|16@1+ (1,0) [0|0] "mA" STEERINGWHEEL, CENTER
+ SG_ FanAndContactorsCurrent : 32|16@1+ (1,0) [0|0] "mA" STEERINGWHEEL, CENTER
+ SG_ FanSpeed1 : 16|16@1+ (1,0) [0|0] "rpm" STEERINGWHEEL, CENTER
+ SG_ FanSpeed0 : 0|16@1+ (1,0) [0|0] "rpm" STEERINGWHEEL, CENTER
+
+BO_ 1787 BatteryPackStatus: 8 ProhelionBMU
+ SG_ StatusCmuCanBusPower : 39|1@1+ (1,0) [0|1] "On / Off" STEERINGWHEEL, CENTER
+ SG_ StatusBMUSetupMode : 38|1@1+ (1,0) [0|1] "On / Off" STEERINGWHEEL, CENTER
+ SG_ StatusVehicleCommsTimeout : 37|1@1+ (1,0) [0|1] "On / Off" STEERINGWHEEL, CENTER
+ SG_ StatusCmuCommsTimeout : 36|1@1+ (1,0) [0|1] "On / Off" STEERINGWHEEL, CENTER
+ SG_ StatusMeasurementUntrusted : 35|1@1+ (1,0) [0|1] "On / Off" STEERINGWHEEL, CENTER
+ SG_ StatusCellOverTemp : 34|1@1+ (1,0) [0|1] "On / Off" STEERINGWHEEL, CENTER
+ SG_ StatusCellUnderVolt : 33|1@1+ (1,0) [0|1] "On / Off" STEERINGWHEEL, CENTER
+ SG_ StatusCellOverVolt : 32|1@1+ (1,0) [0|1] "On / Off" STEERINGWHEEL, CENTER
+ SG_ BmsBmuFirmwareBuildNo : 48|16@1+ (1,0) [0|0] "" STEERINGWHEEL, CENTER
+ SG_ BmsCmuCount : 40|8@1+ (1,0) [0|0] "" STEERINGWHEEL, CENTER
+ SG_ VoltageThresholdFalling : 16|16@1+ (1,0) [0|0] "mV" STEERINGWHEEL, CENTER
+ SG_ VoltageThresholdRising : 0|16@1+ (1,0) [0|0] "mV" STEERINGWHEEL, CENTER
+
+BO_ 1786 PackVoltageCurrent: 8 ProhelionBMU
+ SG_ Current : 32|32@1- (1,0) [0|0] "mA" STEERINGWHEEL, CENTER
+ SG_ Voltage : 0|32@1+ (1,0) [0|0] "mV" STEERINGWHEEL, CENTER
+
+BO_ 1785 MinMaxCellTemp: 8 ProhelionBMU
+ SG_ Unused8_2 : 56|8@1+ (1,0) [0|0] "" STEERINGWHEEL, CENTER
+ SG_ Unused8 : 40|8@1+ (1,0) [0|0] "" STEERINGWHEEL, CENTER
+ SG_ MaxCellTempCMU : 48|8@1+ (1,0) [0|0] "" STEERINGWHEEL, CENTER
+ SG_ MinCellTempCMU : 32|8@1+ (1,0) [0|0] "" STEERINGWHEEL, CENTER
+ SG_ MaxCellTemp : 16|16@1+ (0.1,0) [0|0] "C" STEERINGWHEEL, CENTER
+ SG_ MinCellTemp : 0|16@1+ (0.1,0) [0|0] "C" STEERINGWHEEL, CENTER
+
+BO_ 1784 MinMaxCellVoltage: 8 ProhelionBMU
+ SG_ MaximumCellVoltageCellNo : 56|8@1+ (1,0) [0|0] "" STEERINGWHEEL, CENTER
+ SG_ MaximumCellVoltageCMU : 48|8@1+ (1,0) [0|0] "" STEERINGWHEEL, CENTER
+ SG_ MinimumCellVoltageCellNo : 40|8@1+ (1,0) [0|0] "" STEERINGWHEEL, CENTER
+ SG_ MinimumCellVoltageCMU : 32|8@1+ (1,0) [0|0] "" STEERINGWHEEL, CENTER
+ SG_ MaximumCellVoltage : 16|16@1+ (1,0) [0|0] "mV" STEERINGWHEEL, CENTER
+ SG_ MinimumCellVoltage : 0|16@1+ (1,0) [0|0] "mV" STEERINGWHEEL, CENTER
+
+BO_ 1783 PrechargeStatus: 8 ProhelionBMU
+ SG_ Unused16 : 40|16@1+ (1,0) [0|0] "" STEERINGWHEEL, CENTER
+ SG_ PrechargeTimerCounter : 56|8@1+ (1,0) [0|0] "" STEERINGWHEEL, CENTER
+ SG_ PrechargeTimerElapsed : 32|8@1+ (1,0) [0|0] "" STEERINGWHEEL, CENTER
+ SG_ Contactor12VSupply_v4_BMU : 16|16@1+ (1,0) [0|0] "" STEERINGWHEEL, CENTER
+ SG_ PrechargeState : 8|8@1+ (1,0) [0|0] "" STEERINGWHEEL, CENTER
+ SG_ PrechargeContactorDriverStatus : 0|8@1+ (1,0) [0|0] "" STEERINGWHEEL, CENTER
+
+BO_ 1782 ChargerControlInformation: 8 ProhelionBMU
+ SG_ TotalPackCapacity : 48|16@1- (1,0) [0|0] "Ah" STEERINGWHEEL, CENTER
+ SG_ DischargingCellVoltageError : 32|16@1- (1,0) [0|0] "mV" STEERINGWHEEL, CENTER
+ SG_ CellTemperatureMargin : 16|16@1- (0.1,0) [0|0] "C" STEERINGWHEEL, CENTER
+ SG_ ChargingCellVoltageError : 0|16@1- (1,0) [0|0] "mV" STEERINGWHEEL, CENTER
+
+BO_ 1781 BalanceStateOfCharge: 8 ProhelionBMU
+ SG_ BalanceSOCPercent : 32|32@1- (1,0) [0|0] "%" STEERINGWHEEL, CENTER
+ SG_ BalanceSOCAh : 0|32@1- (1,0) [0|0] "Ah" STEERINGWHEEL, CENTER
+
+BO_ 1780 PackStateOfCharge: 8 ProhelionBMU
+ SG_ SOCPercent : 32|32@1- (1,0) [0|0] "%" STEERINGWHEEL, CENTER
+ SG_ SOCAh : 0|32@1- (1,0) [0|0] "Ah" STEERINGWHEEL, CENTER
+
+BO_ 1536 HeartbeatSerialNumber: 8 ProhelionBMU
+ SG_ SerialNumber : 32|32@1- (1,0) [0|0] "" STEERINGWHEEL, CENTER
+ SG_ DeviceId : 0|32@1+ (1,0) [0|0] "" STEERINGWHEEL, CENTER
+
+BO_ 1 GnssStatus: 1 CanMod
+ SG_ FixType : 0|3@1+ (1,0) [0|5] "" Vector__XXX, CENTER
+ SG_ Satellites : 3|5@1+ (1,0) [0|31] "" Vector__XXX, CENTER
+
+BO_ 2 GnssTime: 6 CanMod
+ SG_ TimeValid : 0|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ TimeConfirmed : 1|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ Epoch : 8|32@1+ (1,0) [0|4294967295] "sec" STEERINGWHEEL
+
+BO_ 3 GnssPos: 8 CanMod
+ SG_ PositionAccuracy : 58|6@1+ (1,0) [0|63] "m" Vector__XXX, CENTER
+ SG_ Latitude : 1|28@1+ (1e-06,-90) [0|90] "deg"  CENTER
+ SG_ Longitude : 29|29@1+ (1e-06,-180) [0|180] "deg"  CENTER
+ SG_ PositionValid : 0|1@1+ (1,0) [0|1] "" Vector__XXX, CENTER
+
+BO_ 4 GnssAltitude: 4 CanMod
+ SG_ AltitudeValid : 0|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ Altitude : 1|18@1+ (0.1,-6000) [0|20000] "m"  CENTER
+ SG_ AltitudeAccuracy : 19|13@1+ (1,0) [0|8000] "m" Vector__XXX
+
+BO_ 5 GnssAttitude: 8 CanMod
+ SG_ AttitudeValid : 0|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ Roll : 1|12@1+ (0.1,-180) [0|180] "deg" Vector__XXX
+ SG_ Pitch : 22|12@1+ (0.1,-90) [0|90] "deg" Vector__XXX
+ SG_ Heading : 43|12@1+ (0.1,0) [0|360] "deg"  CENTER
+ SG_ RollAccuracy : 13|9@1+ (0.1,0) [0|50] "deg" Vector__XXX
+ SG_ PitchAccuracy : 34|9@1+ (0.1,0) [0|50] "deg" Vector__XXX
+ SG_ HeadingAccuracy : 55|9@1+ (0.1,0) [0|50] "deg" Vector__XXX
+
+BO_ 6 GnssOdo: 8 CanMod
+ SG_ DistanceTrip : 1|22@1+ (1,0) [0|4194300] "m"  CENTER, STEERINGWHEEL
+ SG_ DistanceAccuracy : 23|19@1+ (1,0) [0|524287] "m" Vector__XXX, CENTER
+ SG_ DistanceValid : 0|1@1+ (1,0) [0|1] "" Vector__XXX, CENTER
+ SG_ DistanceTotal : 42|22@1+ (1,0) [0|4194300] "km" Vector__XXX, STEERINGWHEEL, CENTER
+
+BO_ 7 GnssSpeed: 5 CanMod
+ SG_ Speed : 1|20@1+ (0.001,0) [0|1048.58] "m/s"  CENTER
+ SG_ SpeedAccuracy : 21|19@1+ (0.001,0) [0|524.287] "m/s" Vector__XXX
+ SG_ SpeedValid : 0|1@1+ (1,0) [0|1] "" Vector__XXX
+
+BO_ 8 GnssGeofence: 2 CanMod
+ SG_ FenceValid : 0|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ FenceCombined : 1|2@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ Fence1 : 8|2@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ Fence2 : 10|2@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ Fence3 : 12|2@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ Fence4 : 14|2@1+ (1,0) [0|1] "" Vector__XXX
+
+BO_ 9 GnssImu: 8 CanMod
+ SG_ AccelerationX : 1|10@1+ (0.125,-64) [0|63.875] "m/s^2" Vector__XXX
+ SG_ AccelerationY : 11|10@1+ (0.125,-64) [0|63.875] "m/s^2" Vector__XXX
+ SG_ AccelerationZ : 21|10@1+ (0.125,-64) [0|63.875] "m/s^2" Vector__XXX
+ SG_ AngularRateX : 31|11@1+ (0.25,-256) [0|255.75] "deg/s" Vector__XXX
+ SG_ AngularRateY : 42|11@1+ (0.25,-256) [0|255.75] "deg/s" Vector__XXX
+ SG_ AngularRateZ : 53|11@1+ (0.25,-256) [0|255.75] "deg/s" Vector__XXX
+ SG_ ImuValid : 0|1@1+ (1,0) [0|1] "" Vector__XXX
+
+
+BO_ 521 Mppt0EnableCmd: 1 STEERINGWHEEL
+ SG_ MpptCmdEnable : 0|1@1+ (1,0) [0|1] "bool" TPEEMppt
+
+BO_ 537 Mppt1EnableCmd: 1 STEERINGWHEEL
+ SG_ MpptCmdEnable : 0|1@1+ (1,0) [0|1] "bool" TPEEMppt
+
+BO_ 553 Mppt2EnableCmd: 1 STEERINGWHEEL
+ SG_ MpptCmdEnable : 0|1@1+ (1,0) [0|1] "bool" TPEEMppt
+
+
+BO_ 513 MPPT_0_Status: 5 TPEEMppt
+ SG_ MPPT_Enabled : 16|8@1- (1,0) [0|0] "" CENTER, STEERINGWHEEL
+ SG_ MPPT_HeatsinkTemperature : 39|8@0- (1,0) [-128|127] "C" CENTER, STEERINGWHEEL
+ SG_ MPPT_AmbientTemperature : 31|8@0- (1,0) [-128|127] "C" CENTER, STEERINGWHEEL
+ SG_ MPPT_Fault : 8|8@1+ (1,0) [0|0] "" CENTER, STEERINGWHEEL
+ SG_ MPPT_Mode : 0|8@1+ (1,0) [0|0] "" CENTER, STEERINGWHEEL
+
+BO_ 512 MPPT_0_Power: 8 TPEEMppt
+ SG_ MPPT_Iout : 55|16@0- (0.0005,0) [0|0] "A" CENTER, STEERINGWHEEL
+ SG_ MPPT_Vout : 39|16@0- (0.01,0) [-327.68|327.67] "V" CENTER, STEERINGWHEEL
+ SG_ MPPT_Iin : 23|16@0- (0.0005,0) [-16.384|16.3835] "A" CENTER, STEERINGWHEEL
+ SG_ MPPT_Vin : 7|16@0- (0.01,0) [-327.68|327.67] "V" CENTER, STEERINGWHEEL
+
+BO_ 529 MPPT_1_Status: 5 TPEEMppt
+ SG_ MPPT_Enabled : 16|8@1- (1,0) [0|0] "" CENTER, STEERINGWHEEL
+ SG_ MPPT_HeatsinkTemperature : 39|8@0- (1,0) [-128|127] "C" CENTER, STEERINGWHEEL
+ SG_ MPPT_AmbientTemperature : 31|8@0- (1,0) [-128|127] "C" CENTER, STEERINGWHEEL
+ SG_ MPPT_Fault : 8|8@1+ (1,0) [0|0] "" CENTER, STEERINGWHEEL
+ SG_ MPPT_Mode : 0|8@1+ (1,0) [0|0] "" CENTER, STEERINGWHEEL
+
+BO_ 528 MPPT_1_Power: 8 TPEEMppt
+ SG_ MPPT_Iout : 55|16@0- (0.0005,0) [0|0] "A" CENTER, STEERINGWHEEL
+ SG_ MPPT_Vout : 39|16@0- (0.01,0) [-327.68|327.67] "V" CENTER, STEERINGWHEEL
+ SG_ MPPT_Iin : 23|16@0- (0.0005,0) [-16.384|16.3835] "A" CENTER, STEERINGWHEEL
+ SG_ MPPT_Vin : 7|16@0- (0.01,0) [-327.68|327.67] "V" CENTER, STEERINGWHEEL
+
+BO_ 545 MPPT_2_Status: 5 TPEEMppt
+ SG_ MPPT_Enabled : 16|8@1- (1,0) [0|0] "" CENTER, STEERINGWHEEL
+ SG_ MPPT_HeatsinkTemperature : 39|8@0- (1,0) [-128|127] "C" CENTER, STEERINGWHEEL
+ SG_ MPPT_AmbientTemperature : 31|8@0- (1,0) [-128|127] "C" CENTER, STEERINGWHEEL
+ SG_ MPPT_Fault : 8|8@1+ (1,0) [0|0] "" CENTER, STEERINGWHEEL
+ SG_ MPPT_Mode : 0|8@1+ (1,0) [0|0] "" CENTER, STEERINGWHEEL
+
+BO_ 544 MPPT_2_Power: 8 TPEEMppt
+ SG_ MPPT_Iout : 55|16@0- (0.0005,0) [0|0] "A" CENTER, STEERINGWHEEL
+ SG_ MPPT_Vout : 39|16@0- (0.01,0) [-327.68|327.67] "V" CENTER, STEERINGWHEEL
+ SG_ MPPT_Iin : 23|16@0- (0.0005,0) [-16.384|16.3835] "A" CENTER, STEERINGWHEEL
+ SG_ MPPT_Vin : 7|16@0- (0.01,0) [-327.68|327.67] "V" CENTER, STEERINGWHEEL
+
+
+CM_ SG_ 1285 Accessories "Set to 1 to enable Accessories mode.";
+CM_ SG_ 1285 IgnitionRun "Set to 1 to enable Ignition Run mode.";
+CM_ SG_ 1285 IgnitionStart "Set to 1 to enable Ignition Start mode.";
+CM_ SG_ 1024 ProhelionSerialNumber "Device serial number, allocated at manufacture";
+CM_ SG_ 1024 ProhelionIdentity "Device identifier";
+CM_ SG_ 1028 ProhelionPhaseCCurrent "RMS current in motor Phase C. ";
+CM_ SG_ 1028 ProhelionPhaseBCurrent "RMS current in motor Phase B. ";
+CM_ BO_ 1 "GNSS information";
+CM_ SG_ 1 FixType "Fix type";
+CM_ SG_ 1 Satellites "Number of satellites used";
+CM_ BO_ 2 "GNSS time";
+CM_ SG_ 2 TimeValid "Time validity";
+CM_ SG_ 2 TimeConfirmed "Time confirmed";
+CM_ SG_ 2 Epoch "Epoch time";
+CM_ BO_ 3 "GNSS position";
+CM_ SG_ 3 PositionAccuracy "Accuracy of position";
+CM_ SG_ 3 Latitude "Latitude";
+CM_ SG_ 3 Longitude "Longitude";
+CM_ SG_ 3 PositionValid "Position validity";
+CM_ BO_ 4 "GNSS altitude";
+CM_ SG_ 4 AltitudeValid "Altitude validity";
+CM_ SG_ 4 Altitude "Altitude";
+CM_ SG_ 4 AltitudeAccuracy "Accuracy of altitude";
+CM_ BO_ 5 "GNSS attitude";
+CM_ SG_ 5 AttitudeValid "Attitude validity";
+CM_ SG_ 5 Roll "Vehicle roll";
+CM_ SG_ 5 Pitch "Vehicle pitch";
+CM_ SG_ 5 Heading "Vehicle heading";
+CM_ SG_ 5 RollAccuracy "Vehicle roll accuracy";
+CM_ SG_ 5 PitchAccuracy "Vehicle pitch accuracy";
+CM_ SG_ 5 HeadingAccuracy "Vehicle heading accuracy";
+CM_ BO_ 6 "GNSS odometer";
+CM_ SG_ 6 DistanceTrip "Distance traveled since last reset";
+CM_ SG_ 6 DistanceAccuracy "Distance accuracy (1-sigma)";
+CM_ SG_ 6 DistanceTotal "Distance traveled in total";
+CM_ BO_ 7 "GNSS speed";
+CM_ SG_ 7 Speed "Speed";
+CM_ SG_ 7 SpeedAccuracy "Speed accuracy";
+CM_ BO_ 8 "GNSS geofence(s)";
+CM_ SG_ 8 FenceValid "Geofencing status";
+CM_ SG_ 8 FenceCombined "Combined (logical OR) state of all geofences";
+CM_ SG_ 8 Fence1 "Geofence 1 state";
+CM_ SG_ 8 Fence2 "Geofence 2 state";
+CM_ SG_ 8 Fence3 "Geofence 3 state";
+CM_ SG_ 8 Fence4 "Geofence 4 state";
+CM_ BO_ 9 "GNSS IMU";
+CM_ SG_ 9 AccelerationX "X acceleration with a resolution of 0.125 m/s^2";
+CM_ SG_ 9 AccelerationY "Y acceleration with a resolution of 0.125 m/s^2";
+CM_ SG_ 9 AccelerationZ "Z acceleration with a resolution of 0.125 m/s^2";
+CM_ SG_ 9 AngularRateX "X angular rate with a resolution of 0.25 deg/s";
+CM_ SG_ 9 AngularRateY "Y angular rate with a resolution of 0.25 deg/s";
+CM_ SG_ 9 AngularRateZ "Z angular rate with a resolution of 0.25 deg/s";
+
+
+
+
+BA_DEF_ BO_  "Bus" ENUM  "CAN1","CAN2";
+BA_DEF_ SG_  "InternalType" ENUM  "auto","integer","bool","float","enum";
+BA_DEF_DEF_  "Bus" "CAN1";
+BA_DEF_DEF_  "InternalType" "";
+BA_DEF_ BO_  "GenMsgCycleTime" INT 2 50000;
+BA_DEF_ BU_  "GenNodAutoGenSnd" ENUM  "No","Yes";
+BA_DEF_ BU_  "GenNodAutoGenDsp" ENUM  "No","Yes";
+BA_DEF_  "GenEnvVarEndingDsp" STRING ;
+BA_DEF_  "GenEnvVarEndingSnd" STRING ;
+BA_DEF_  "GenEnvVarPrefix" STRING ;
+BA_DEF_DEF_  "GenMsgCycleTime" 100;
+BA_DEF_DEF_  "GenNodAutoGenSnd" "Yes";
+BA_DEF_DEF_  "GenNodAutoGenDsp" "Yes";
+BA_DEF_DEF_  "GenEnvVarEndingDsp" "Dsp";
+BA_DEF_DEF_  "GenEnvVarEndingSnd" "Snd";
+BA_DEF_DEF_  "GenEnvVarPrefix" "Env";
+BA_DEF_  "MultiplexExtEnabled" ENUM  "No","Yes";
+BA_DEF_  "BusType" STRING ;
+BA_DEF_DEF_  "MultiplexExtEnabled" "No";
+BA_DEF_DEF_  "BusType" "";
+
+
+
+BA_ "InternalType" SG_ 1281 ProhelionDriveCurrent 3;
+BA_ "InternalType" SG_ 1281 ProhelionDriveRpm 3;
+BA_ "InternalType" SG_ 1282 ProhelionPowerCurrent 3;
+BA_ "InternalType" SG_ 1283 ProhelionUnused0 3;
+BA_ "InternalType" SG_ 1283 ProhelionUnused1 3;
+BA_ "InternalType" SG_ 1024 ProhelionSerialNumber 3;
+BA_ "InternalType" SG_ 1024 ProhelionIdentity 3;
+BA_ "InternalType" SG_ 1026 ProhelionBusCurrent 3;
+BA_ "InternalType" SG_ 1026 ProhelionBusVoltage 3;
+BA_ "InternalType" SG_ 1027 ProheltionVehicleVelocity 3;
+BA_ "InternalType" SG_ 1027 ProhelionMotorRpm 4;
+BA_ "InternalType" SG_ 1028 ProhelionPhaseCCurrent 3;
+BA_ "InternalType" SG_ 1028 ProhelionPhaseBCurrent 3;
+BA_ "InternalType" SG_ 1029 ProhelionVD 3;
+BA_ "InternalType" SG_ 1029 ProhelionVQ 3;
+BA_ "InternalType" SG_ 1030 ProhelionID 3;
+BA_ "InternalType" SG_ 1030 ProhelionIQ 3;
+BA_ "InternalType" SG_ 1031 ProhelionBEmfD 3;
+BA_ "InternalType" SG_ 1031 ProhelionBEmfQ 3;
+BA_ "InternalType" SG_ 1032 ProhelionLvSupply 3;
+BA_ "InternalType" SG_ 1033 Prohelion3v3Supply 3;
+BA_ "InternalType" SG_ 1033 Prohelion1v9Supply 3;
+BA_ "InternalType" SG_ 1035 ProhelionHeatsinkTemperature 3;
+BA_ "InternalType" SG_ 1035 ProhelionMotorTemperature 3;
+BA_ "InternalType" SG_ 1036 ProhelionDspBoardTemperature 3;
+BA_ "InternalType" SG_ 1038 ProhelionDcBusCharge 3;
+BA_ "InternalType" SG_ 1038 ProhelionOdometer 3;
+BA_ "InternalType" SG_ 1047 ProhelionSlipSpeed 3;
+BA_ "InternalType" SG_ 3 Latitude 3;
+BA_ "InternalType" SG_ 3 Longitude 3;
+
+
+
+
+
+
+SIG_VALTYPE_ 1281 ProhelionDriveCurrent : 1;
+SIG_VALTYPE_ 1281 ProhelionDriveRpm : 1;
+SIG_VALTYPE_ 1282 ProhelionPowerCurrent : 1;
+SIG_VALTYPE_ 1283 ProhelionUnused0 : 1;
+SIG_VALTYPE_ 1283 ProhelionUnused1 : 1;
+SIG_VALTYPE_ 1024 ProhelionSerialNumber : 1;
+SIG_VALTYPE_ 1024 ProhelionIdentity : 1;
+SIG_VALTYPE_ 1026 ProhelionBusCurrent : 1;
+SIG_VALTYPE_ 1026 ProhelionBusVoltage : 1;
+SIG_VALTYPE_ 1027 ProheltionVehicleVelocity : 1;
+SIG_VALTYPE_ 1027 ProhelionMotorRpm : 1;
+SIG_VALTYPE_ 1028 ProhelionPhaseCCurrent : 1;
+SIG_VALTYPE_ 1028 ProhelionPhaseBCurrent : 1;
+SIG_VALTYPE_ 1029 ProhelionVD : 1;
+SIG_VALTYPE_ 1029 ProhelionVQ : 1;
+SIG_VALTYPE_ 1030 ProhelionID : 1;
+SIG_VALTYPE_ 1030 ProhelionIQ : 1;
+SIG_VALTYPE_ 1031 ProhelionBEmfD : 1;
+SIG_VALTYPE_ 1031 ProhelionBEmfQ : 1;
+SIG_VALTYPE_ 1032 ProhelionLvSupply : 1;
+SIG_VALTYPE_ 1033 Prohelion3v3Supply : 1;
+SIG_VALTYPE_ 1033 Prohelion1v9Supply : 1;
+SIG_VALTYPE_ 1035 ProhelionHeatsinkTemperature : 1;
+SIG_VALTYPE_ 1035 ProhelionMotorTemperature : 1;
+SIG_VALTYPE_ 1036 ProhelionDspBoardTemperature : 1;
+SIG_VALTYPE_ 1038 ProhelionDcBusCharge : 1;
+SIG_VALTYPE_ 1038 ProhelionOdometer : 1;
+SIG_VALTYPE_ 1047 ProhelionSlipSpeed : 1;
+SIG_VALTYPE_ 1781 BalanceSOCPercent : 1;
+SIG_VALTYPE_ 1781 BalanceSOCAh : 1;
+SIG_VALTYPE_ 1780 SOCPercent : 1;
+SIG_VALTYPE_ 1780 SOCAh : 1;
+
+
+VAL_ 1600 DriveState 0 "IDLE" 1 "PRECHARGE" 2 "REVERSE" 3 "NEUTRAL" 4 "DRIVE" 5 "CCTRL" 6 "FAULT";
+VAL_ 513 MPPT_Enabled 1 "Enabled" 0 "Disabled" ;
+VAL_ 513 MPPT_Fault 6 "Fault" 5 "Temperature De-rating" 4 "Constant Output Current" 3 "Constand Output Voltage" 2 "Minimum Input Current" 1 "Constand Input Current" 0 "Constand Input Voltage" ;
+VAL_ 513 MPPT_Mode 8 "Fault" 7 "Phase Over Current" 6 "Input Under Current" 5 "Input Over Current" 4 "Output Over Current" 3 "Output Over Voltage" 2 "Input Over Voltage" 1 "Configuration Error" 0 "OK(No Fault)" ;
+
+CM_ SG_ 1600 DriveState "Indicates the current drive state of the vehicle (e.g., IDLE, DRIVE, REVERSE).";
+CM_ SG_ 1600 Throttle "Throttle position as a percentage (0-100%).";
+CM_ SG_ 1600 Regen "Regen level as a percentage (0-100%).";
+CM_ SG_ 1600 Speed "Vehicle speed in km/h.";
+CM_ SG_ 1600 MotorRPM "Motor RPM value.";
+CM_ SG_ 1600 MechanicalBrakeEngaged "True if the mechanical brake is engaged.";
+CM_ SG_ 1600 RegenBrakeEngaged "True if the regen brake is engaged.";
+CM_ SG_ 1600 CCSpeed "Cruise control speed in km/h.";
+CM_ SG_ 1600 IndicatorLeft "True if the left indicator is active.";
+CM_ SG_ 1600 IndicatorRight "True if the right indicator is active.";
+CM_ SG_ 1600 DaytimeRunningLights "True if the daytime running lights are active.";
+CM_ SG_ 1600 BrakeLights "True if the brake lights are active.";
+
+BO_ 768 NTC0: 2 TempNode
+ SG_ Temperature : 0|16@1- (0.01,0) [-40|200] "°C" TempNode
+
+BO_ 769 NTC1: 2 TempNode
+ SG_ Temperature : 0|16@1- (0.01,0) [-40|200] "°C" TempNode
+
+BO_ 770 NTC2: 2 TempNode
+ SG_ Temperature : 0|16@1- (0.01,0) [-40|200] "°C" TempNode
+
+BO_ 771 NTC3: 2 TempNode
+ SG_ Temperature : 0|16@1- (0.01,0) [-40|200] "°C" TempNode
+
+BO_ 772 NTC4: 2 TempNode
+ SG_ Temperature : 0|16@1- (0.01,0) [-40|200] "°C" TempNode
+
+BO_ 773 NTC5: 2 TempNode
+ SG_ Temperature : 0|16@1- (0.01,0) [-40|200] "°C" TempNode
+
+BO_ 774 NTC6: 2 TempNode
+ SG_ Temperature : 0|16@1- (0.01,0) [-40|200] "°C" TempNode
+
+BO_ 775 NTC7: 2 TempNode
+ SG_ Temperature : 0|16@1- (0.01,0) [-40|200] "°C" TempNode
+
+BO_ 776 NTC8: 2 TempNode
+ SG_ Temperature : 0|16@1- (0.01,0) [-40|200] "°C" TempNode
+
+BO_ 777 NTC9: 2 TempNode
+ SG_ Temperature : 0|16@1- (0.01,0) [-40|200] "°C" TempNode
+
+BO_ 778 NTC10: 2 TempNode
+ SG_ Temperature : 0|16@1- (0.01,0) [-40|200] "°C" TempNode
+
+BO_ 779 NTC11: 2 TempNode
+ SG_ Temperature : 0|16@1- (0.01,0) [-40|200] "°C" TempNode
+
+BO_ 780 NTC12: 2 TempNode
+ SG_ Temperature : 0|16@1- (0.01,0) [-40|200] "°C" TempNode
+
+BO_ 781 NTC13: 2 TempNode
+ SG_ Temperature : 0|16@1- (0.01,0) [-40|200] "°C" TempNode
+
+BO_ 782 NTC14: 2 TempNode
+ SG_ Temperature : 0|16@1- (0.01,0) [-40|200] "°C" TempNode
+
+BO_ 783 NTC15: 2 TempNode
+ SG_ Temperature : 0|16@1- (0.01,0) [-40|200] "°C" TempNode
+
+
